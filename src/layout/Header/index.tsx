@@ -1,23 +1,56 @@
+import StyledButton from "@/components/StyledButton";
 import StyledText from "@/components/StyledText";
 import { COLORS } from "@/constants/ui";
 import { gatFullFormattedDate } from "@/helpers/date";
+import { Todo } from "@/types/todo";
+import * as Clipboard from 'expo-clipboard';
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 
 type HeaderProps = {
-    totalTodos: number;
-    completedTodos: number;
+    todos: Todo[];
 }
 
-const Header: React.FC<HeaderProps> = ({ totalTodos, completedTodos }) => {
+const Header: React.FC<HeaderProps> = ({ todos }) => {
     const formattedDateNow = gatFullFormattedDate(new Date());
+    const totalTodos = todos.length;
+    const completedTodos = todos.filter((todo) => todo.isCompleted).length;
+
+    const handleCopy = async () => {
+        if (todos.length === 0) {
+            Alert.alert('Список пуст', 'Нет покупок для копирования');
+            return;
+        }
+
+        const shoppingList = todos
+            .filter((todo) => !todo.isCompleted)
+            .map((todo) => `— ${todo.title}`)
+            .join('\n');
+
+        if (!shoppingList) {
+            Alert.alert('Нет покупок', 'Все товары уже куплены!');
+            return;
+        }
+
+        await Clipboard.setStringAsync(`Список покупой из My buy:\n${shoppingList}`);
+
+        Alert.alert('Готово', 'Список покупок скопирован!');
+    };
+
     return (
         <View style={styles.container}>
             <View style={styles.headerMainContent}>
-                <StyledText variant="title">Todo app</StyledText>
+                <StyledText variant="title">My buy</StyledText>
                 <StyledText variant="subTitle">{formattedDateNow}</StyledText>
             </View>
-            <StyledText>Completed: {completedTodos} / {totalTodos}</StyledText>
+            <View style={styles.blockCopy}>
+                <StyledText>Completed: {completedTodos} / {totalTodos}</StyledText>
+                <View>
+                    <StyledButton icon="copy-outline" size="small" onPress={handleCopy} />
+
+                </View>
+            </View>
+
         </View>
 
     )
@@ -35,6 +68,12 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         gap: 5,
+    },
+    blockCopy: {
+        flexDirection: "row",
+        alignContent: "center",
+        justifyContent: "space-between",
+        alignItems: "center",
     }
 })
 
