@@ -1,6 +1,6 @@
 import { Todo } from "@/types/todo";
 import React from "react";
-import { FlatList, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
 import TodoItem from "../TodoItem";
 
 type TodoListProps = {
@@ -12,7 +12,7 @@ type TodoListProps = {
 
 const TodoList: React.FC<TodoListProps> = ({ todos, onCheckTodo, onDeleteTodo, onUpdateTodoTitle }) => {
     return (
-        <View>
+        <View style={styles.container}>
             <FlatList
                 data={todos}
                 keyExtractor={(todo) => todo.id.toString()}
@@ -29,5 +29,11 @@ const TodoList: React.FC<TodoListProps> = ({ todos, onCheckTodo, onDeleteTodo, o
         </View>
     )
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+});
 
 export default TodoList;
