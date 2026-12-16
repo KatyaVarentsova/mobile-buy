@@ -20,7 +20,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <StatusBar barStyle={"light-content"} />
-      <Header todos={todos} />
+      <Header todos={todos} onAddTodo={onAddTodo} />
       <TodoCreator onAddTodo={onAddTodo} />
       <TodoList todos={todos} onCheckTodo={onCheckTodo} onDeleteTodo={onDeleteTodo} onUpdateTodoTitle={onUpdateTodoTitle} />
     </View>

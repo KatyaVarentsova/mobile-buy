@@ -48,8 +48,16 @@ const useTodo = () => {
         }
     };
 
-    const onAddTodo = (title: Todo["title"]) => {
-        setTodos([...todos, { id: Number(new Date()), title, isCompleted: false }]);
+    const onAddTodo = (title: Todo["title"], index: number = 0) => {
+        setTodos(
+            (prevTodos) => [
+                ...prevTodos,
+                {
+                    id: Number(new Date()) + index,
+                    title,
+                    isCompleted: false
+                },
+            ]);
     };
 
     const onDeleteTodo = (id: Todo["id"]) => {
