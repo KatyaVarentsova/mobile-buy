@@ -27,7 +27,11 @@ const TodoItem: React.FC<TodoItemProps> = ({ id, title, isCompleted, onCheck, on
     }
 
     const onPressDelete = () => {
-        setIsDeleteModalOpen(true)
+        if (isCompleted) {
+            onDelete(id)
+        } else {
+            setIsDeleteModalOpen(true)
+        }
     }
 
     const onConfirmDelete = () => {
